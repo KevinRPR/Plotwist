@@ -4,8 +4,6 @@ import { SearchContext } from "./SearchContext";
 
 
 const BooksList = ({ books }) => {
-  console.log("BooksList se está renderizando..."); // ✅ Verificar si se imprime en la consola
-  console.log("Footer se debería renderizar después de esto...");
 
   const { setQuery } = useContext(SearchContext); 
   const navigate = useNavigate(); 
