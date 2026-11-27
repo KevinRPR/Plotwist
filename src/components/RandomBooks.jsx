@@ -2,13 +2,14 @@ import React, { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 import "../css/Navbar.css";
 
+const API_KEY = process.env.REACT_APP_GOOGLE_BOOKS_API_KEY || "";
+
 const RandomBooks = ({ defaultQuery = "subject:fiction" }) => {
   const [books, setBooks] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const itemsPerPage = 12;
-  const API_KEY = "AIzaSyDtQxSwZ2t-hE8nu4gyi_PW-BX-97U3kII";
 
   const shuffleArray = (array) => array.sort(() => Math.random() - 0.5);
 

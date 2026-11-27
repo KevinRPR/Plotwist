@@ -19,7 +19,7 @@ export const Navigation = () => {
     }
 
     try {
-      const API_KEY = "AIzaSyDtQxSwZ2t-hE8nu4gyi_PW-BX-97U3kII";
+      const API_KEY = process.env.REACT_APP_GOOGLE_BOOKS_API_KEY || "";
       const response = await axios.get(
         `https://www.googleapis.com/books/v1/volumes?q=${query}&key=${API_KEY}`
       );
