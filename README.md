@@ -1,116 +1,57 @@
-# Plotwist 📖✨
-<p align="center">
-  <img src="docs/img1.png" alt="Banner del proyecto">
-</p>
+# Plotwist
 
-[![React](https://img.shields.io/badge/React-18.2.0-61DAFB?logo=react)](https://react.dev/)
-[![Google Books API](https://img.shields.io/badge/API-Google_Books-4285F4?logo=google)](https://developers.google.com/books)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.0-7952B3?logo=bootstrap)](https://getbootstrap.com/)
-[![SweetAlert2](https://img.shields.io/badge/SweetAlert2-11.7.0-EE590F?logo=sweetalert2)](https://sweetalert2.github.io/)
-[![License](https://img.shields.io/badge/License-MIT-green)](https://opensource.org/licenses/MIT)
+A React book discovery interface using the Google Books API: search for a title, browse categories and open a book's details without leaving the application.
 
-🔹 [English](#english-version) | 🇻🇪 [Español](#versión-en-español)
+[Hosted demo](https://lpga2-0.web.app/) · [Source](https://github.com/KevinRPR/Plotwist)
 
----
+![Plotwist interface](docs/img1.png)
 
-## 🌍 English Version
+## Main flows
 
-**Plotwist** is a modern web application that leverages the Google Books API to deliver an interactive book discovery experience. Designed with a focus on usability and aesthetics, it includes dynamic search filters, themed categories, and real-time results.
+- Search from the navigation bar and open a result's detail page.
+- Browse fiction, manga and comics through category pages.
+- Read titles, authors, descriptions and available cover images from Google Books.
+- Navigate between pages with React Router.
 
-<p align="center">
-  <a href="https://lpga2-0.web.app/" target="_blank">
-    <img src="https://img.shields.io/badge/Live%20Demo-View%20Now-28a745?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo">
-  </a>
-</p>
+This is a frontend project. Login and signup screens are interface demonstrations; they do not implement an account backend. Book availability and metadata depend on Google Books.
 
-![Plotwist Demo](docs/demo.gif)
+## Stack
 
-### 🌟 Key Features
-- **Real-time book search** using the Google Books API.
-- **Dynamic results** with covers, authors, descriptions, and ratings.
-- **Visual alerts** with SweetAlert2 for errors and confirmations.
-- Genre-specific sections (e.g., fantasy, sci-fi, non-fiction).
-- **Custom filters** by year, relevance, or popularity.
-- Clean interface with **Bootstrap components** and CSS animations.
+React 18, React Router, Axios, CSS, Framer Motion and SweetAlert2. The build uses Create React App (`react-scripts`), not Vite.
 
----
+## Run locally
 
-## 🛠️ Technologies Used
+Use Node.js 22 and npm.
 
-| **Frontend**       | **Libraries**         | **API**               |
-|--------------------|----------------------|-----------------------|
-| React 18           | React Router         | Google Books API      |
-| JavaScript (ES6+)  | Axios (HTTP Client)  |                       |
-| Bootstrap 5        | SweetAlert2          |                       |
-| CSS Modules        | react-icons          |                       |
-| Vite               | react-loader-spinner |                       |
+```bash
+npm ci
+cp .env.example .env.local
+npm start
+```
 
----
+Set `REACT_APP_GOOGLE_BOOKS_API_KEY` in `.env.local` to a Google Books browser key with appropriate API and website restrictions. The value is embedded in the browser build; an environment variable does not make it a server secret. Restart the development server after changing it.
 
-## 📸 Screenshots
+```bash
+npm test -- --watchAll=false
+npm run build
+```
 
-| **Search Page**      | **Book Details**   |
-|----------------------|------------------------|
-|  <img src="docs/img2.jpeg" alt="ss1">| <img src="docs/img3.jpeg" alt="ss2"> |
+## Code map
 
----
+| Path | Responsibility |
+| --- | --- |
+| `src/App.js` | Routes and initial book loading |
+| `src/components/navigation.jsx` | Search interaction |
+| `src/components/SearchContext.js` | Shared query and results |
+| `src/components/BookDetails.jsx` | Book detail loading and presentation |
+| `src/components/RandomBooks.jsx` | Category results and pagination |
 
-## 🚀 How to Run the Project
+## Checks and hosting
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/KevinRPR/Plotwist.git
-   ```
+GitHub Actions runs tests and compilation on pushes and pull requests. Firebase production deployment is manual through the hosting workflow. It requires the repository secret `FIREBASE_SERVICE_ACCOUNT_LPGA2_0` and the Google Books key configured as `REACT_APP_GOOGLE_BOOKS_API_KEY` in repository variables. Pull request previews are limited to branches in this repository.
 
----
+Firebase serves `build/` and rewrites routes to `index.html` so direct links to book pages work.
 
-<h2 id="versión-en-español">## 🇻🇪 Versión en Español </h2>
+## En español
 
-**Plotwist** es una aplicación web moderna que utiliza la API de Google Books para ofrecer una experiencia interactiva de descubrimiento de libros. Diseñada con un enfoque en la usabilidad y la estética, incluye filtros de búsqueda dinámicos, categorías temáticas y resultados en tiempo real.
-
-<p align="center">
-  <a href="https://lpga2-0.web.app/" target="_blank">
-    <img src="https://img.shields.io/badge/Demo%20en%20vivo-Ver%20ahora-28a745?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Demo en vivo">
-  </a>
-</p>
-
-![Plotwist Demo](docs/demo.gif)
-
-### 🌟 Características Principales
-- **Búsqueda de libros en tiempo real** usando la API de Google Books.
-- **Resultados dinámicos** con portadas, autores, descripciones y valoraciones.
-- **Alertas visuales** con SweetAlert2 para errores y confirmaciones.
-- Secciones de géneros específicos (fantasía, ciencia ficción, no ficción, etc.).
-- **Filtros personalizados** por año, relevancia o popularidad.
-- Interfaz limpia con **componentes de Bootstrap** y animaciones CSS.
-
----
-
-## 🛠️ Tecnologías Utilizadas
-
-| **Frontend**       | **Librerías**        | **API**               |
-|--------------------|---------------------|-----------------------|
-| React 18           | React Router        | Google Books API      |
-| JavaScript (ES6+)  | Axios (Cliente HTTP)|                       |
-| Bootstrap 5        | SweetAlert2         |                       |
-| CSS Modules        | react-icons         |                       |
-| Vite               | react-loader-spinner|                       |
-
----
-
-## 📸 Capturas de Pantalla
-
-| **Página de Búsqueda** | **Detalles del Libro**  |
-|------------------------|------------------------|
-|  <img src="docs/img2.jpeg" alt="ss1">| <img src="docs/img3.jpeg" alt="ss2"> |
-
----
-
-## 🚀 Cómo Ejecutar el Proyecto
-
-1. **Clonar el repositorio**:
-   ```bash
-   git clone https://github.com/KevinRPR/Plotwist.git
-   ```
-
----
+Buscador y explorador de libros con React y Google Books. El proyecto cubre navegación, consulta de una API externa y presentación de resultados. Las pantallas de acceso son demostrativas; no hay autenticación persistente.
